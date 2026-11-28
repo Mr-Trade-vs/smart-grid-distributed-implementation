@@ -35,4 +35,6 @@ public class DatagramAMI implements Serializable {
         this.eventCode = eventCode;
     }
 
+    
+
 }
