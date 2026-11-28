@@ -35,6 +35,60 @@ public class DatagramAMI implements Serializable {
         this.eventCode = eventCode;
     }
 
-    
+    public String getMeterId() {
+        return meterId;
+    }
+
+    public void setMeterId(String meterId) {
+        this.meterId = meterId;
+    }
+
+    public String getTransformerId() {
+        return transformerId;
+    }
+
+    public void setTransformerId(String transformerId) {
+        this.transformerId = transformerId;
+    }
+
+    public String getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(String timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public double getVoltageRms() {
+        return voltageRms;
+    }
+
+    public void setVoltageRms(double voltageRms) {
+        this.voltageRms = voltageRms;
+    }
+
+    public double getActivePower() {
+        return activePower;
+    }
+
+    public void setActivePower(double activePower) {
+        this.activePower = activePower;
+    }
+
+    public double getComulativeKwh() {
+        return comulativeKwh;
+    }
+
+    public void setComulativeKwh(double comulativeKwh) {
+        this.comulativeKwh = comulativeKwh;
+    }
+
+    public int getEventCode() {
+        return eventCode;
+    }
+
+    public void setEventCode(int eventCode) {
+        this.eventCode = eventCode;
+    }
 
 }
