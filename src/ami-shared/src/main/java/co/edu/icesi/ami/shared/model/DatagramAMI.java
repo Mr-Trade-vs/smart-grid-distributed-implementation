@@ -16,8 +16,8 @@ public class DatagramAMI implements Serializable {
     private double voltageRms;
     @JsonProperty("active_power")
     private double activePower;
-    @JsonProperty("comulative_kwh")
-    private double comulativeKwh;
+    @JsonProperty("cumulative_kwh")
+    private double cumulativeKwh;
     @JsonProperty("event_code")
     private int eventCode;
 
@@ -25,13 +25,13 @@ public class DatagramAMI implements Serializable {
     }
 
     public DatagramAMI(String meterId, String transformerId, String timestamp, double voltageRms, double activePower,
-            double comulativeKwh, int eventCode) {
+            double cumulativeKwh, int eventCode) {
         this.meterId = meterId;
         this.transformerId = transformerId;
         this.timestamp = timestamp;
         this.voltageRms = voltageRms;
         this.activePower = activePower;
-        this.comulativeKwh = comulativeKwh;
+        this.cumulativeKwh = cumulativeKwh;
         this.eventCode = eventCode;
     }
 
@@ -75,12 +75,12 @@ public class DatagramAMI implements Serializable {
         this.activePower = activePower;
     }
 
-    public double getComulativeKwh() {
-        return comulativeKwh;
+    public double getCumulativeKwh() {
+        return cumulativeKwh;
     }
 
-    public void setComulativeKwh(double comulativeKwh) {
-        this.comulativeKwh = comulativeKwh;
+    public void setCumulativeKwh(double cumulativeKwh) {
+        this.cumulativeKwh = cumulativeKwh;
     }
 
     public int getEventCode() {
