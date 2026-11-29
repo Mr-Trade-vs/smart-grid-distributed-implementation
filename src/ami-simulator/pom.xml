@@ -46,7 +46,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>co.edu.icesi.ami.simulator.SimuladorApplication</mainClass>
+                    <mainClass>co.edu.icesi.ami.simulator.SimulatorApplication</mainClass>
                 </configuration>
                 <executions>
                     <execution>
