@@ -39,10 +39,6 @@ public class AMIReading {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public String getMeterId() {
         return meterId;
     }

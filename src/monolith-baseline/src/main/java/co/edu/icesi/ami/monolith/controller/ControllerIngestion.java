@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import co.edu.icesi.ami.monolith.model.AMIReading;
 import co.edu.icesi.ami.monolith.repository.IAMIReadingRepository;
+import co.edu.icesi.ami.monolith.service.EventManagmentService;
 import co.edu.icesi.ami.shared.model.DatagramAMI;
 
 @RestController 
@@ -15,9 +16,11 @@ import co.edu.icesi.ami.shared.model.DatagramAMI;
 public class ControllerIngestion {
 
     private final IAMIReadingRepository readingRepository;
-    
-    public ControllerIngestion(IAMIReadingRepository readingRepository) {
+    private final EventManagmentService eventManagmentService;
+
+    public ControllerIngestion(IAMIReadingRepository readingRepository, EventManagmentService eventManagmentService) {
         this.readingRepository = readingRepository;
+        this.eventManagmentService = eventManagmentService;
     }
 
     @PostMapping
@@ -30,12 +33,13 @@ public class ControllerIngestion {
             datagramAMI.getVoltageRms(), 
             datagramAMI.getActivePower(), 
             datagramAMI.getCumulativeKwh(), 
-            datagramAMI.getEventCode());
+            datagramAMI.getEventCode()
+        );
 
         readingRepository.save(amiReading);
 
-        System.out.println("Record saved in DB from meter: " + datagramAMI.getMeterId());
+        eventManagmentService.processCriticalEvents(datagramAMI);
 
-        return ResponseEntity.ok("Datagram Processed and Saved in DB");
+        return ResponseEntity.ok("Datagram Processed");
     }
 }
