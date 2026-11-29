@@ -12,7 +12,7 @@ import co.edu.icesi.ami.simulator.transport.interf.IDatagramTransmitter;
 
 public class HttpTransmitter implements IDatagramTransmitter {
     
-    private final String TARGET_URL = "http://localhost:8080/api/ingesta";
+    private final String TARGET_URL = "http://localhost:8080/api/ingestion";
     private final HttpClient HTTP_CLIENT;
     private final ObjectMapper OBJECT_MAPPER;
 
