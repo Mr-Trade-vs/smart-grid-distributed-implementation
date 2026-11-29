@@ -26,8 +26,7 @@ public class HttpTransmitter implements IDatagramTransmitter {
         
         String jsonBody = OBJECT_MAPPER.writeValueAsString(datagram);
 
-        HttpRequest request = 
-        HttpRequest.newBuilder()
+        HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(TARGET_URL))
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
