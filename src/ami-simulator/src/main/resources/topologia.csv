@@ -1,0 +1,5 @@
+meter_id,transformer_id,initial_kwh
+MED_001,TRAFO_01,150.5
+MED_002,TRAFO_01,230.1
+MED_003,TRAFO_02,89.0
+MED_004,TRAFO_02,410.2

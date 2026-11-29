@@ -42,7 +42,7 @@ public class SmartMeterTask implements Runnable {
                 Thread.currentThread().interrupt();
                 this.running = false;
             } catch (Exception e) {
-                System.err.println("We had a troubkle sending the datagram from: " + meterId + ": " + e.getMessage());
+                System.err.println("We had a trouble sending the datagram from: " + meterId + ": " + e.getMessage());
             }
         }
     }
