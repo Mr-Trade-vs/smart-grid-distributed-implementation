@@ -27,7 +27,7 @@ public class EnergyBalanceController {
         return ResponseEntity.ok(dto);
     }
 
-    @GetMapping ("transformers")
+    @GetMapping ("/transformers")
     public ResponseEntity<List<TransformerBalanceDTO>> getAllTransformerBalance() {
         List<TransformerBalanceDTO> list = energyBalanceService.getAllTransformerBalance();
         return ResponseEntity.ok(list);
