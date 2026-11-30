@@ -15,7 +15,7 @@
     <packaging>jar</packaging>
 
     <name>Distributed Architecture</name>
-    <description>Servidor asíncrono/desacoplado (Spring Boot Web + JPA/H2) — puerto 8081</description>
+    <description>Arquitectura distribuida: perfiles realtime (8081), cod (8082) y analytics (8083)</description>
 
     <dependencies>
         <dependency>
@@ -23,20 +23,39 @@
             <artifactId>ami-shared</artifactId>
         </dependency>
 
+        <!-- REST (ingesta, mapa, analítica, API externa) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <!-- Broker + Asynchronous Queuing + Reliable Messaging + Observer (RabbitMQ) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
         </dependency>
 
+        <!-- Persistencia por lotes (JdbcTemplate) en PostgreSQL + TimescaleDB -->
         <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
+        </dependency>
+
+        <!-- Estado de la red en memoria (Redis) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- MVC + Observer remoto hacia la Estación del Operador (WebSocket/STOMP) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
 
         <dependency>
