@@ -1,5 +1,6 @@
 package co.edu.icesi.ami.monolith.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -40,6 +41,7 @@ public class ControllerIngestion {
 
         eventManagmentService.processCriticalEvents(datagramAMI);
 
-        return ResponseEntity.ok("Datagram Processed");
+        // Síncrono: la respuesta sale solo después de guardar la lectura y la alerta
+        return ResponseEntity.status(HttpStatus.CREATED).body("Datagram Processed");
     }
 }
