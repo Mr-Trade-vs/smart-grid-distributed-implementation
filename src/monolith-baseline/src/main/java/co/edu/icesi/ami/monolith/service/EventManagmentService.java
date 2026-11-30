@@ -25,23 +25,21 @@ public class EventManagmentService {
 
         switch (code) {
             case 1:
-                
                 category = "VOLTAGE_SAG";
                 priority = "MEDIUM";
                 break;
-            case 2:
-                category = "OVERLOAD";
-                priority = "HIGH";
-                break;
-            case 3:
+            case 101:
                 category = "LAST_GAP";
                 priority = "CRITICAL";
                 break;
-            case 4:
+            case 201:
                 category = "TAMPER";
                 priority = "CRITICAL";
                 break;
-        
+            case 301:
+                category = "OVERLOAD";
+                priority = "HIGH";
+                break;
             default:
                 category = "UNKNOWN_EVENT";
                 priority = "LOW";
