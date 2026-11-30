@@ -16,7 +16,7 @@ public class AMIAlert {
     private String meterId;
     private String transformerId;
     private String timestamp;
-    private int eventCode;
+    private String eventCode;
     private String category;
     private String priority;
     private String attentionState;
@@ -24,7 +24,7 @@ public class AMIAlert {
     public AMIAlert() {
     }
 
-    public AMIAlert(String meterId, String transformerId, String timestamp, int eventCode, String category,
+    public AMIAlert(String meterId, String transformerId, String timestamp, String eventCode, String category,
             String priority, String attentionState) {
         this.meterId = meterId;
         this.transformerId = transformerId;
@@ -63,11 +63,11 @@ public class AMIAlert {
         this.timestamp = timestamp;
     }
 
-    public int getEventCode() {
+    public String getEventCode() {
         return eventCode;
     }
 
-    public void setEventCode(int eventCode) {
+    public void setEventCode(String eventCode) {
         this.eventCode = eventCode;
     }
 

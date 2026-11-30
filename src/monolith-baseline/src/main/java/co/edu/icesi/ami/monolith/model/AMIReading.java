@@ -4,10 +4,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "ami_readings")
+@Table(name = "ami_readings", indexes = {
+        @Index(name = "idx_readings_meter", columnList = "meterId"),
+        @Index(name = "idx_readings_transformer", columnList = "transformerId") })
 public class AMIReading {
     
     @Id
@@ -19,13 +22,13 @@ public class AMIReading {
     private double voltageRms;
     private double activePower;
     private double cumulativeKwh;
-    private int eventCode;
+    private String eventCode;
     
     public AMIReading() {
     }
 
     public AMIReading(String meterId, String transformerId, String timestamp, double voltageRms,
-            double activePower, double cumulativeKwh, int eventCode) {
+            double activePower, double cumulativeKwh, String eventCode) {
         this.meterId = meterId;
         this.transformerId = transformerId;
         this.timestamp = timestamp;
@@ -87,11 +90,11 @@ public class AMIReading {
         this.cumulativeKwh = cumulativeKwh;
     }
 
-    public int getEventCode() {
+    public String getEventCode() {
         return eventCode;
     }
 
-    public void setEventCode(int eventCode) {
+    public void setEventCode(String eventCode) {
         this.eventCode = eventCode;
     }
 

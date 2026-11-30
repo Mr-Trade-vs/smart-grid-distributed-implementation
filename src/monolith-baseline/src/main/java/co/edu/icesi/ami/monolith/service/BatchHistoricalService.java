@@ -142,10 +142,10 @@ public class BatchHistoricalService {
         }
 
         historicalBalanceRepository.saveAll(balances);
-        long totalTimeSec = (System.currentTimeMillis() - initialTime) / 1000;
+        long totalTimeMs = System.currentTimeMillis() - initialTime;
 
-        return String.format("Batch Process of month %d was ended in %d seconds. %d transformers processed", 
-        month, totalTimeSec, balances.size());
+        return String.format("Batch Process of month %d was ended in %.1f seconds. %d transformers processed",
+                month, totalTimeMs / 1000.0, balances.size());
 
     }
     
