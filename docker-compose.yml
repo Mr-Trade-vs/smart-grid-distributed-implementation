@@ -1,0 +1,42 @@
+# Infraestructura de la versión distribuida (y del monolito con el perfil postgres).
+#   docker compose up -d
+# RabbitMQ: http://localhost:15672 (guest/guest) | PostgreSQL+TimescaleDB: localhost:5432 (ami/ami, base ami) | Redis: 6379
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: ami-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 5
+
+  postgres:
+    image: timescale/timescaledb:2.17.2-pg16
+    container_name: ami-postgres
+    environment:
+      POSTGRES_DB: ami
+      POSTGRES_USER: ami
+      POSTGRES_PASSWORD: ami
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ami -d ami"]
+      interval: 10s
+      retries: 5
+
+  redis:
+    image: redis:7.4
+    container_name: ami-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  rabbitmq-data:
+  pg-data:
