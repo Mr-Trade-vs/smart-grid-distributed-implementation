@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa Operativo COD</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root { --bg:#f6f7f9; --panel:#fff; --text:#1d2330; --muted:#667085; --line:#e4e7ec; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+    header { display:flex; gap:12px; align-items:center; padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+    header h1 { font-size:16px; margin:0; flex:1; }
+    #estadoConexion { font-size:12px; color:var(--muted); }
+    main { display:grid; grid-template-columns: 1fr 340px; height: calc(100vh - 49px); }
+    #mapa { height:100%; }
+    aside { overflow:auto; background:var(--panel); border-left:1px solid var(--line); padding:12px; }
+    aside h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:16px 0 8px; }
+    .flujo { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; }
+    .alerta { font-size:12px; padding:6px 0; border-bottom:1px solid var(--line); }
+    .chip { display:inline-block; padding:1px 6px; border-radius:8px; color:#fff; font-size:11px; }
+    .leyenda span { display:inline-flex; align-items:center; gap:4px; margin-right:8px; font-size:12px; }
+    .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+    #login { max-width:320px; margin:12vh auto; background:var(--panel); padding:24px; border:1px solid var(--line); border-radius:8px; }
+    #login input, #login button { width:100%; padding:8px; margin-top:8px; font-size:14px; }
+    #login small { color:var(--muted); }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; grid-template-rows: 60vh auto; height:auto; } }
+  </style>
+</head>
+<body>
+  <section id="login">
+    <h1 style="font-size:18px;margin:0 0 8px">COD – Mapa Operativo</h1>
+    <small>Usuarios de demostración: operador1 … operador30 (un circuito cada uno) o supervisor. Clave: ami2026</small>
+    <input id="usuario" placeholder="usuario" value="supervisor">
+    <input id="clave" type="password" placeholder="clave" value="ami2026">
+    <button id="entrar">Entrar</button>
+    <p id="errorLogin" style="color:#b42318"></p>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Mapa Operativo COD · <span id="quien"></span></h1>
+      <div class="leyenda">
+        <span><i class="dot" style="background:#12b76a"></i>Normal</span>
+        <span><i class="dot" style="background:#d92d20"></i>Sin servicio</span>
+        <span><i class="dot" style="background:#7a5af8"></i>Fraude</span>
+        <span><i class="dot" style="background:#f79009"></i>Sobrecarga</span>
+        <span><i class="dot" style="background:#eaaa08"></i>Baja tensión</span>
+      </div>
+      <span id="estadoConexion">desconectado</span>
+    </header>
+    <main>
+      <div id="mapa"></div>
+      <aside>
+        <h2>Flujo por circuito</h2>
+        <div id="flujos"><small>Esperando lecturas…</small></div>
+        <h2>Últimos cambios</h2>
+        <div id="cambios"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+  <script src="mapa.js"></script>
+</body>
+</html>
