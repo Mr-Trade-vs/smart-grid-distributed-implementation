@@ -1,14 +1,23 @@
 package co.edu.icesi.ami.monolith.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import co.edu.icesi.ami.monolith.model.AMIAlert;
 import co.edu.icesi.ami.monolith.repository.IAMIAlertRepository;
+import co.edu.icesi.ami.shared.enums.EventCode;
 import co.edu.icesi.ami.shared.model.DatagramAMI;
 
-@Service 
+/**
+ * Gestión de eventos críticos del monolito: se procesa en el mismo hilo de la petición HTTP
+ * (síncrono), que es justamente lo que se compara contra la versión distribuida.
+ */
+@Service
 public class EventManagmentService {
-    
+
+    private static final Logger log = LoggerFactory.getLogger(EventManagmentService.class);
+
     private final IAMIAlertRepository alertRepository;
 
     public EventManagmentService(IAMIAlertRepository alertRepository) {
@@ -16,49 +25,30 @@ public class EventManagmentService {
     }
 
     public void processCriticalEvents(DatagramAMI datagramAMI) {
-
-        int code = datagramAMI.getEventCode();
-        if (code == 0) return; //No alert generated
-
-        String category;
-        String priority;
-
-        switch (code) {
-            case 1:
-                category = "VOLTAGE_SAG";
-                priority = "MEDIUM";
-                break;
-            case 101:
-                category = "LAST_GAP";
-                priority = "CRITICAL";
-                break;
-            case 201:
-                category = "TAMPER";
-                priority = "CRITICAL";
-                break;
-            case 301:
-                category = "OVERLOAD";
-                priority = "HIGH";
-                break;
-            default:
-                category = "UNKNOWN_EVENT";
-                priority = "LOW";
-                break;
+        EventCode event = datagramAMI.getEvent();
+        if (!event.isCritical()) {
+            return; // lectura normal: no genera alerta
         }
 
+        String priority = switch (event) {
+            case LAST_GASP, TAMPER -> "CRITICAL";
+            case OVERLOAD -> "HIGH";
+            case VOLTAGE_SAG -> "MEDIUM";
+            default -> "LOW";
+        };
+
         AMIAlert alert = new AMIAlert(
-            datagramAMI.getMeterId(), 
-            datagramAMI.getTransformerId(), 
-            datagramAMI.getTimestamp(), 
-            code, category, 
-            priority, 
-            "REGISTERED"
-        );
+                datagramAMI.getMeterId(),
+                datagramAMI.getTransformerId(),
+                datagramAMI.getTimestamp(),
+                event.name(),
+                event.name(),
+                priority,
+                "REGISTERED");
 
         alertRepository.save(alert);
 
-        System.out.println("Alert processed with a prior: [" + priority + "] Meter: " + datagramAMI.getMeterId() + " ---> " + category);
-
+        // DEBUG para no frenar las pruebas de carga (antes era un System.out.println por alerta)
+        log.debug("Alerta [{}] medidor {} -> {}", priority, datagramAMI.getMeterId(), event);
     }
-
 }
