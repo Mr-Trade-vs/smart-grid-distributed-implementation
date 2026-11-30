@@ -33,7 +33,9 @@ public class SmartMeterTask implements Runnable {
 
                 double voltageRms = (118.0 + Math.random() * 4.0);
                 double activePower = (1.5 + Math.random());
-                DatagramAMI datagramAMI = new DatagramAMI(meterId, transformerId, timestamp, voltageRms, activePower, cumulativeKwh, (int)(Math.random() * 5));
+                int[] options = {0, 101, 201, 301};
+                int randomIndex = (int) (Math.random() * options.length);
+                DatagramAMI datagramAMI = new DatagramAMI(meterId, transformerId, timestamp, voltageRms, activePower, cumulativeKwh, options[randomIndex]);
 
                 datagramTransmitter.sendDatagram(datagramAMI);
                 Thread.sleep(3000);
